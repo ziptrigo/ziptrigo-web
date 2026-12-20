@@ -15,10 +15,9 @@ are on the same origin, and `robots.txt` disallows the apps' signed-in areas onl
 links (`/go/`, `/s/`, `/t/`, `/n/`, ...) stay crawlable so crawlers see their `noindex` header
 (`data/robots.ts`). A new top-level path on this site
 needs the nginx config in the infra repository **and** the guard test
-`apps/core/tests/test_website_paths.py` in `ziptrigo-apps` changed together. `app.ziptrigo.com`
-forwards to `ziptrigo.com` for a few months, then goes away. `/_website/` is reserved: it is the
-internal nginx location Django's `X-Accel-Redirect` hands signed-out visitors on `/` to, and must
-never become a page of this site. Links to `/` and `/#...` are real page loads (`external`), so
+`apps/core/tests/test_website_paths.py` in `ziptrigo-apps` changed together. `/_website/` is
+reserved: it is the internal nginx location Django's `X-Accel-Redirect` hands signed-out visitors
+on `/` to, and must never become a page of this site. Links to `/` and `/#...` are real page loads (`external`), so
 Django chooses the home page each time, as it does on a reload. The build writes no
 `_payload.json` files (`experimental.payloadExtraction` is off), as nginx would not route them here.
 

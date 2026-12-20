@@ -62,11 +62,11 @@ has "$root/index.html" 'href="https://staging.ziptrigo.com/"'; check "equal app 
 
 # 4. Differing app URL: warning, exit 0, the site is still rewritten.
 fresh
-run NUXT_PUBLIC_SITE_URL=https://staging.ziptrigo.com NUXT_PUBLIC_APP_URL=https://app-staging.ziptrigo.com
+run NUXT_PUBLIC_SITE_URL=https://staging.ziptrigo.com NUXT_PUBLIC_APP_URL=https://apps.example.test
 check "differing app URL: exit 0" "$status"
 has "$err" 'warning'; check "differing app URL: warning on stderr" $?
 has "$root/index.html" 'href="https://staging.ziptrigo.com/"'; check "differing app URL: site rewritten" $?
-! grep -rqF app-staging "$root"; check "differing app URL: not written into the pages" $?
+! grep -rqF apps.example.test "$root"; check "differing app URL: not written into the pages" $?
 
 # 5. Differing app URL with no site URL: warning, nothing changes, exit 0.
 fresh

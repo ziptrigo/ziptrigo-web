@@ -7,7 +7,7 @@
 #
 # The apps and this site share one host (issue #430), so there is one URL to replace: the apps'
 # links in the build are the site's own origin. NUXT_PUBLIC_APP_URL no longer changes anything:
-# a compose file may still set it (staging's did, to app-staging.ziptrigo.com), so a value that
+# a compose file may still set it (staging's used to), so a value that
 # differs from the site's origin only logs a warning and is ignored.
 #
 # Tested by docker/40-site-urls.test.sh (npm test). Portable to busybox (the nginx alpine image)

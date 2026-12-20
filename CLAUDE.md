@@ -54,7 +54,7 @@ Nginx in Docker. Node 26 (`.node-version`, Dockerfile), nginx 1.30.
   `/#...` use `external` on `NuxtLink` (a real page load, so Django chooses the home page like on a
   reload; the logo of a signed-in visitor must not stay on the marketing page). The build emits no
   `_payload.json` (`experimental.payloadExtraction: false`): nginx routes only the listed paths
-  here, so a payload URL would reach Django. `app.ziptrigo.com` only forwards here for a while.
+  here, so a payload URL would reach Django.
 - `composables/useSite.ts`: the site and app URLs (`NUXT_PUBLIC_SITE_URL`, `NUXT_PUBLIC_APP_URL`,
   which defaults to the site URL). Staging and prod run one image, built with the prod URL:
   `docker/40-site-urls.sh` rewrites it in the `.html`, `.xml` and `.txt` files when a container sets
